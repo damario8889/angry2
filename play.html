@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>Angry Ports — Play Games</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#20242d;--line:#363d4a;--text:#f4f5f7;--muted:#aab2c0;--gold:#ffc34d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+header{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#191d25;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.08em;text-transform:uppercase}.hint{font-size:12px;color:var(--muted)}
+main{width:min(1200px,100% - 28px);margin:22px auto}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+select,button,a{font:inherit}select,button{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel);color:var(--text)}
+button{cursor:pointer}button.primary{background:var(--gold);color:#251d0c;border-color:var(--gold);font-weight:800}
+#frameWrap{height:min(72vh,760px);min-height:360px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+iframe{display:block;width:100%;height:100%;border:0;background:#000}
+footer{padding:14px 0 26px;color:var(--muted);font-size:12px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}#frameWrap{height:70vh;min-height:300px}main{width:calc(100% - 20px);margin:12px auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">🐦 Angry Ports · Game Player</div><div class="hint">Choose a build to load it below</div></header>
+<main>
+<div class="toolbar">
+<label for="game">Game</label>
+<select id="game">
+<option value="AngryBirds-Web/">Angry Birds Classic</option>
+<option value="AngryBirdsRio-Web/">Angry Birds Rio</option>
+<option value="AngryBirdsSeasons-Web/">Angry Birds Seasons</option>
+<option value="AngryBirdsSpace-Web/">Angry Birds Space</option>
+<option value="AngryBirdsStarWars1-Web/">Angry Birds Star Wars</option>
+<option value="AngryBirdsStarWarsII-Web/">Angry Birds Star Wars II</option>
+</select>
+<button class="primary" id="load" type="button">Load game</button>
+<button id="full" type="button">Fullscreen</button>
+<a href="./index.html" style="color:var(--gold);margin-left:auto">Back to library</a>
+</div>
+<div id="frameWrap"><iframe id="gameFrame" title="Selected Angry Birds game" src="./AngryBirds-Web/" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe></div>
+<footer>Games are loaded from their existing folders in this repository. The game files are not copied into this HTML file; each build needs its accompanying scripts, packs, and assets to remain in its original folder. Some builds may require a browser with cross-origin isolation support.</footer>
+</main>
+<script>
+const picker=document.getElementById('game');
+const frame=document.getElementById('gameFrame');
+document.getElementById('load').addEventListener('click',()=>{frame.src='./'+picker.value;});
+picker.addEventListener('change',()=>{frame.src='./'+picker.value;});
+document.getElementById('full').addEventListener('click',()=>{const box=document.getElementById('frameWrap');if(document.fullscreenElement){document.exitFullscreen?.();}else{box.requestFullscreen?.();}});
+</script>
+</body>
+</html>
