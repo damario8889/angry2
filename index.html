@@ -1,272 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Angry Ports — classic Angry Birds, ported to your browser.">
-    <title>Angry Ports</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background: #0a0a10;
-            color: #e8e8f2;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        h1 {
-            font-size: 15px;
-            letter-spacing: .35em;
-            text-transform: uppercase;
-            color: #8b8ba3;
-            padding: 28px 16px 10px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 200px));
-            gap: 28px 22px;
-            justify-content: center;
-            padding: 24px 20px 48px;
-            width: 100%;
-            max-width: 1100px;
-        }
-        .game {
-            text-decoration: none;
-            color: inherit;
-            text-align: center;
-            transition: transform .15s ease;
-        }
-        .game:hover { transform: translateY(-4px) scale(1.03); }
-        .game-title {
-            display: block;
-            font-size: 16.5px;
-            letter-spacing: .05em;
-            text-transform: uppercase;
-            color: #8b8ba3;
-            margin-top: 4px;
-        }
-        .game img {
-            width: 100%;
-            aspect-ratio: 219 / 262;
-            object-fit: cover;
-            border-radius: 12px;
-            background: #15151f;
-            box-shadow: 0 10px 30px rgba(0,0,0,.6);
-        }
-        footer {
-            margin-top: auto;
-            padding: 16px;
-            font-size: 11px;
-            color: #55556b;
-        }
-        .overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: #05050a;
-            display: none;
-            flex-direction: column;
-        }
-        .overlay.active { display: flex; }
-        .overlay-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 16px;
-            background: #12121c;
-            border-bottom: 1px solid #23233a;
-        }
-        .overlay-bar span {
-            font-size: 12px;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            color: #9b9bb8;
-        }
-        .overlay-close {
-            background: #23233a;
-            color: #e8e8f2;
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            font-size: 18px;
-            line-height: 1;
-            cursor: pointer;
-        }
-        .overlay-close:hover { background: #2e2e4a; }
-        .overlay-frame {
-            flex: 1;
-            width: 100%;
-            border: 0;
-            background: #121212;
-        }
-    </style>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba7e8d1adbd942c7abd27e23c08776ea"}'></script><!-- End Cloudflare Web Analytics -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191d">
+<meta name="description" content="Angry Ports — classic Angry Birds games in your browser.">
+<title>Angry Ports — Browser Game Library</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1b1e25;--text:#f5f5f2;--muted:#a8adba;--accent:#f2b544;--line:#303541}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34313a 0%,#17191f 42%,var(--bg) 78%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}a{color:inherit}
+header{max-width:1180px;margin:auto;padding:26px 24px 10px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.09em;text-transform:uppercase}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--accent);display:grid;place-items:center;color:#241b0b;font-size:23px;box-shadow:0 7px 24px #f2b54433}.header-note{font-size:13px;color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:36px 24px 60px}.hero{padding:30px 0 28px;max-width:760px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(36px,6vw,66px);line-height:.98;letter-spacing:-.055em;margin:13px 0 16px}.hero p{color:var(--muted);font-size:16px;line-height:1.65;margin:0;max-width:620px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 20px;flex-wrap:wrap}.toolbar h2{font-size:18px;margin:0;letter-spacing:-.02em}.search{width:min(100%,320px)}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font:inherit;outline:none}.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #f2b54422}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px}.card{background:linear-gradient(160deg,#242832,#191c23);border:1px solid var(--line);border-radius:17px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-width:0;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-5px);border-color:#8e713d;box-shadow:0 14px 35px #0006}.cover{width:100%;aspect-ratio:4/4.35;object-fit:cover;display:block;background:#292d36}.card-body{padding:14px 15px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.card-title{font-weight:800;font-size:14px;line-height:1.3}.card-sub{font-size:11px;color:var(--muted);margin-top:5px}.arrow{flex:none;width:30px;height:30px;border-radius:9px;background:#343945;display:grid;place-items:center;color:var(--accent);font-size:18px}.empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 0;color:#858b98;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:#d9b66f;text-decoration:none}
+@media(max-width:520px){header{padding:18px 16px}.header-note{display:none}main{padding:24px 16px 44px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card-body{padding:11px}.card-title{font-size:12px}.arrow{width:26px;height:26px}}
+</style>
 </head>
-
 <body>
-
-<h1>Angry Ports</h1>
-
-<main class="grid">
-
-    <a class="game" href="./AngryBirdsSpace-Web/">
-        <img src="https://giantbomb.com/a/uploads/scale_super/8/87790/2383158-box_abs.png"
-             onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/210550/header.jpg'"
-             crossorigin="anonymous"
-             width="219" height="262" loading="lazy">
-        <span class="game-title">Angry Birds Space</span>
-    </a>
-
-    <a class="game" href="./AngryBirds-Web/">
-        <img src="./angrybirds-box.png"
-             alt="Angry Birds" width="219" height="262" loading="lazy">
-        <span class="game-title">Angry Birds</span>
-    </a>
-
-    <a class="game" href="./AngryBirdsRio-Web/">
-        <img src="./angrybirds-rio-box.jpg"
-             alt="Angry Birds Rio" width="219" height="262" loading="lazy">
-        <span class="game-title">Angry Birds Rio</span>
-    </a>
-
-    <a class="game" href="./AngryBirdsSeasons-Web/">
-        <img src="./angrybirds-seasons-box.jpg"
-             alt="Angry Birds Seasons" width="219" height="262" loading="lazy">
-        <span class="game-title">Angry Birds Seasons</span>
-    </a>
-
-    <a class="game" href="./AngryBirdsStarWars1-Web/">
-        <img src="./angrybirds-starwars-box.jpg"
-             alt="Angry Birds Star Wars" width="219" height="262" loading="lazy">
-        <span class="game-title">Angry Birds Star Wars</span>
-    </a>
-
-    <a class="game" href="./AngryBirdsStarWarsII-Web/">
-        <img src="./angrybirds-starwars2-box.jpg"
-             alt="Angry Birds Star Wars II" width="219" height="262" loading="lazy">
-        <span class="game-title">Angry Birds Star Wars II</span>
-    </a>
-
-    <a class="game" id="ab2Link" href="./?game=ab2" data-frame="https://cdn.jsdelivr.net/gh/NaoTomori1/AngryBirds2@main/index.html">
-        <img src="./angrybirds2-box.webp"
-             alt="Angry Birds 2" width="219" height="262" loading="lazy">
-        <span class="game-title">Angry Birds 2</span>
-    </a>
-
+<header><a class="brand" href="./" aria-label="Angry Ports home"><span class="brand-mark">A</span><span>Angry Ports</span></a><div class="header-note">Classic games · Browser collection</div></header>
+<main>
+<section class="hero"><div class="eyebrow">The browser game collection</div><h1>Pick a game.<br>Let the birds fly.</h1><p>A home for classic Angry Birds adventures. Choose a game below to open its browser build. Works best in an up-to-date desktop or mobile browser.</p></section>
+<section aria-label="Game library">
+<div class="toolbar"><h2>Game library <span id="count" style="color:var(--muted);font-weight:500"></span></h2><label class="search"><input id="search" type="search" placeholder="Search games…" aria-label="Search games"></label></div>
+<div class="grid" id="games">
+<a class="card" href="./AngryBirds-Web/"><img class="cover" src="./angrybirds-box.png" alt="Angry Birds cover" loading="lazy"><div class="card-body"><div><div class="card-title">Angry Birds</div><div class="card-sub">Classic</div></div><span class="arrow">↗</span></div></a>
+<a class="card" href="./AngryBirdsRio-Web/"><img class="cover" src="./angrybirds-rio-box.jpg" alt="Angry Birds Rio cover" loading="lazy"><div class="card-body"><div><div class="card-title">Angry Birds Rio</div><div class="card-sub">Rio adventure</div></div><span class="arrow">↗</span></div></a>
+<a class="card" href="./AngryBirdsSeasons-Web/"><img class="cover" src="./angrybirds-seasons-box.jpg" alt="Angry Birds Seasons cover" loading="lazy"><div class="card-body"><div><div class="card-title">Angry Birds Seasons</div><div class="card-sub">Seasonal levels</div></div><span class="arrow">↗</span></div></a>
+<a class="card" href="./AngryBirdsSpace-Web/"><img class="cover" src="https://giantbomb.com/a/uploads/scale_super/8/87790/2383158-box_abs.png" alt="Angry Birds Space cover" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/210550/header.jpg'"><div class="card-body"><div><div class="card-title">Angry Birds Space</div><div class="card-sub">Space adventure</div></div><span class="arrow">↗</span></div></a>
+<a class="card" href="./AngryBirdsStarWars1-Web/"><img class="cover" src="./angrybirds-starwars-box.jpg" alt="Angry Birds Star Wars cover" loading="lazy"><div class="card-body"><div><div class="card-title">Angry Birds Star Wars</div><div class="card-sub">A galactic adventure</div></div><span class="arrow">↗</span></div></a>
+<a class="card" href="./AngryBirdsStarWarsII-Web/"><img class="cover" src="./angrybirds-starwars2-box.jpg" alt="Angry Birds Star Wars II cover" loading="lazy"><div class="card-body"><div><div class="card-title">Angry Birds Star Wars II</div><div class="card-sub">The sequel</div></div><span class="arrow">↗</span></div></a>
+<a class="card" href="https://cdn.jsdelivr.net/gh/NaoTomori1/AngryBirds2@main/index.html" target="_blank" rel="noopener"><img class="cover" src="./angrybirds2-box.webp" alt="Angry Birds 2 cover" loading="lazy"><div class="card-body"><div><div class="card-title">Angry Birds 2</div><div class="card-sub">Opens external browser build</div></div><span class="arrow">↗</span></div></a>
+</div><div class="empty" id="empty">No games match that search.</div>
+</section>
+<footer><span>Angry Ports · Fan-made browser game collection</span><a href="https://github.com/damario8889/angry2" target="_blank" rel="noopener">View project on GitHub ↗</a></footer>
 </main>
-
-<footer>Ports by Reeyuki.</footer>
-
-<div class="overlay" id="ab2Overlay" role="dialog" aria-label="Angry Birds 2">
-    <div class="overlay-bar">
-        <span>Angry Birds 2</span>
-        <button class="overlay-close" id="ab2Close" aria-label="Close">&times;</button>
-    </div>
-    <iframe class="overlay-frame" id="ab2Frame" title="Angry Birds 2" allow="autoplay; fullscreen; gamepad"></iframe>
-</div>
-
 <script>
-    // Only cards with data-frame (or Star Wars 1) open in the in-page overlay
-    // iframe; every other card is a normal link that opens its own page.
-    
-    (function () {
-        // Set up overlay click handling for all game links
-        var gameLinks = document.querySelectorAll('.grid .game');
-        var overlay = document.getElementById('ab2Overlay');
-        var frame = document.getElementById('ab2Frame');
-        var closeBtn = document.getElementById('ab2Close');
-        var blobUrl = null;
-
-        // Function to open a game in the overlay using fetch-first blob approach
-        function openGameInOverlay(gameUrl, fallbackUrl) {
-            blobUrl = null; // Reset previous blob
-
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-
-            if (blobUrl) {
-                URL.revokeObjectURL(blobUrl);
-                blobUrl = null;
-            }
-
-            // Local games (relative paths) load directly; only remote ones use the blob trick.
-            if (!/^https?:/i.test(gameUrl)) {
-                frame.src = gameUrl;
-                return;
-            }
-
-            // Fetch the page first, then load it into the iframe as a blob URL
-            // so it runs inside this site instead of navigating away.
-            fetch(gameUrl)
-                .then(function (response) {
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
-                    return response.text();
-                })
-                .then(function (html) {
-                    // Determine the directory from the URL
-                    var dir = gameUrl.slice(0, gameUrl.lastIndexOf('/') + 1);
-
-                    // Absolutize root-relative Unity asset paths so they
-                    // survive moving into a blob: document.
-                    html = html.replace(
-                        /(\+\s*)?(['"])\/(Build\/|StreamingAssets\/|TemplateData\/)/g,
-                        function (m, plus, q, p) { return plus ? m : q + dir + p; }
-                    );
-                    if (/<head[^>]*>/i.test(html)) {
-                        html = html.replace(/<head[^>]*>/i, function (m) {
-                            return m + '<base href="' + dir + '">';
-                        });
-                    } else {
-                        html = '<base href="' + dir + '">' + html;
-                    }
-                    blobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-                    frame.src = blobUrl;
-                })
-                .catch(function (err) {
-                    // Remote copy unavailable: load the local copy of the game instead.
-                    console.warn('Remote load failed, using local copy:', err);
-                    frame.src = fallbackUrl || gameUrl;
-                });
-        }
-
-        // Open game in overlay and prevent default link navigation
-        gameLinks.forEach(function (link) {
-            link.addEventListener('click', function (e) {
-                if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // let the browser open a new tab/window
-                var href = link.getAttribute('href');
-                var target = link.dataset.frame || (href.includes('AngryBirdsStarWars1-Web/') ? href : null);
-                if (!target) return; // normal navigation to the game's own page
-                e.preventDefault();
-                openGameInOverlay(target, href);
-            });
-        });
-
-        // Close game overlay
-        function closeGame() {
-            overlay.classList.remove('active');
-            document.body.style.overflow = '';
-            frame.src = 'about:blank';
-            if (blobUrl) {
-                URL.revokeObjectURL(blobUrl);
-                blobUrl = null;
-            }
-        }
-
-        // Deep link: ./?game=ab2 (middle-click / new tab) opens the overlay on load
-        if (/[?&]game=ab2\b/.test(location.search)) {
-            openGameInOverlay(document.getElementById('ab2Link').dataset.frame, './');
-        }
-
-        closeBtn.addEventListener('click', closeGame);
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && overlay.classList.contains('active')) closeGame();
-        });
-    })();
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count'),empty=document.getElementById('empty');
+function filterGames(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.hidden=!match;if(match)shown++});count.textContent='('+shown+')';empty.style.display=shown?'none':'block'}
+search.addEventListener('input',filterGames);filterGames();
 </script>
-
-</body>
-</html>
+</body></html>
